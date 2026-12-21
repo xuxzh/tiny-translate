@@ -1,0 +1,38 @@
+# ===========================================================================
+# Agent 配置与工作区约定
+#
+#   入库：共享的项目级配置（skills、commands、rules、lockfile）
+#   忽略：个人本机状态、会话记录、缓存、本地覆盖 —— 可重建，且开源时不应泄露
+#
+# 做法：agent 目录「默认全忽略 + 白名单放行共享子目录」，避免工具把
+# 会话历史/索引/凭据写进这些目录后被误提交。
+# ===========================================================================
+
+# --- 个人覆盖与密钥 ---
+*.local.md
+AGENTS.local.md
+**/.claude/settings.local.json
+.env
+.env.*
+!.env.example
+
+# --- 临时 worktree（本机隔离工作区）---
+.worktrees/
+
+# --- .agents/ ---
+.agents/*
+!.agents/skills/
+
+# --- .claude/ ---
+.claude/*
+!.claude/skills/
+!.claude/commands/
+!.claude/agents/
+!.claude/settings.json
+
+# --- .grok/ ---
+.grok/*
+!.grok/skills/
+
+# --- 通用 ---
+.DS_Store
